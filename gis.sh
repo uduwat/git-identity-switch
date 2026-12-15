@@ -13,8 +13,8 @@ select_identity() {
     else 
       profile=$(cat $IDENTITY_FILE | fzf --prompt="Select GIT profile")
       [[ -z "$profile" ]] && echo " No selection made" && exit 1
-      git config --local user.name $(echo $profile | cut -d " " -f 1)
-      git config --local user.email $(echo $profile | cut -d " " -f 2) 
+      git config --local user.name "$(echo $profile | cut -d "|" -f 1)" --replace-all
+      git config --local user.email "$(echo $profile | cut -d "|" -f 2)" --replace-all
   fi
 }
 
